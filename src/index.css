@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&family=Mr+Dafoe&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'DM Sans', sans-serif;
+  --font-display: 'Manrope', sans-serif;
+  --font-hero: 'Anton', Impact, sans-serif;
+  --color-ink: #0c0c0f;
+  --color-ivory: #faf5ee;
+  --color-mist: #cfcbc8;
+  --color-peach: #ffae77;
+  --color-apricot: #ffae77;
+  --color-card: #161619;
+  --color-panel: #1a191e;
+  --color-band: #121215;
+  --color-tint: #2b2425;
+}
+
+.landscape {
+  height: max(34rem, 100svh);
+  --title-width: min(74vw, 112svh, 1120px);
+}
+.mountains::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 65%, #03102488);
+}
+[data-theme='light'] .mountains::after {
+  background: linear-gradient(#f4f3f1 0%, #f4f3f1db 37%, transparent 72%, #03102488);
+}
+[data-theme='light'] .hero-title { color: #121828; }
+.hero-title {
+  top: 39%;
+  width: var(--title-width);
+}
+.poster-print {
+  mask-image: url('/yatra/print-grain.png');
+  mask-size: 50% auto;
+  mask-origin: fill-box;
+}
+.poster-script {
+  font-family: 'Mr Dafoe', cursive;
+  color: #147fff;
+  filter: drop-shadow(0 3px 3px #00153855);
+}
+@keyframes sign-title {
+  from { clip-path: inset(-50% 100% -50% -20%); }
+  to { clip-path: inset(-50% -20% -50% -20%); }
+}
+.hero-link { top: calc(39% + var(--title-width) * .21 + 4svh); }
+@keyframes title-arrive {
+  from { opacity: 0; transform: translateY(45px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes recede {
+  to { transform: translateY(23%) scale(1.1); }
+}
+@keyframes lift {
+  to { transform: translateY(-40%) scale(.87); opacity: 0; }
+}
+@keyframes unfold {
+  from { opacity: 0; transform: translateY(60px) scale(.8); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .poster-print { animation: title-arrive .85s cubic-bezier(.2,.75,.2,1) both; }
+  .poster-script { animation: sign-title 1s .38s ease-in-out both; }
+  .fan-card { transition: transform .65s cubic-bezier(.22,.68,.18,1), filter .45s; }
+  @supports (animation-timeline: view()) {
+    .landscape { view-timeline: --hero; }
+    .mountains, .hero-title {
+      animation: recede linear both;
+      animation-timeline: --hero;
+      animation-range: exit 0% exit 100%;
+    }
+    .hero-title { animation-name: lift; animation-range-end: exit 60%; }
+    .fan {
+      animation: unfold linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+  }
+}
+.fan {
+  height: clamp(360px, 39vw, 510px);
+  perspective: 1400px;
+}
+.fan-card {
+  width: 32%;
+  height: 100%;
+  transform: translateX(-50%);
+  z-index: 3;
+}
+.fan-card:not([data-slot='0']) { filter: brightness(.74); }
+.fan-card:not([data-slot='0']):hover { filter: brightness(.95); }
+.fan-card:not([data-slot='0']) > span:last-child { opacity: 0; }
+.fan-card[data-slot='-1'], .fan-card[data-slot='1'] {
+  z-index: 2;
+  transform: translateX(calc(-50% + var(--side) * 60%)) rotateY(calc(var(--side) * -29deg)) scale(.87);
+}
+.fan-card[data-slot='-2'], .fan-card[data-slot='2'] {
+  z-index: 1;
+  transform: translateX(calc(-50% + var(--side) * 123%)) rotateY(calc(var(--side) * -40deg)) scale(.73);
+}
+.fan-card[data-slot^='-'] { --side: -1; }
+.fan-card:not([data-slot^='-']) { --side: 1; }
+@media (max-width: 760px) {
+  .fan-card { width: 70%; }
+  .landscape { --title-width: 97vw; }
+  .hero-title { top: 36%; }
+  .hero-link { top: calc(36% + 21vw + 4svh); }
+  .mountains img { object-position: 74% center; }
+}
+
+@layer base {
+  html:has([data-theme='light']) {
+    color-scheme: light;
+    --color-ink: #faf8f5;
+    --color-ivory: #211d1a;
+    --color-mist: #595451;
+    --color-peach: #994010;
+    --color-card: #fff;
+    --color-panel: #fff;
+    --color-band: #f1ece6;
+    --color-tint: #ffe5d3;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    color-scheme: dark;
+    background: var(--color-ink);
+  }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab']):focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
