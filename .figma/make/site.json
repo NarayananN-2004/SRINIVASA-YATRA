@@ -1,0 +1,10 @@
+{
+  "description": "Explore pilgrimage tours to Badrinath, Kedarnath, Mukthinath, Panch Dwaraka, and South India, view trip details, and contact the organiser to book.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
